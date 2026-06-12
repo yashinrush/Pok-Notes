@@ -121,6 +121,12 @@ body {
 .led.yellow.breathing-yellow { animation: breathingYellow 1.5s infinite; }
 .led.green.strobe-green { animation: strobeGreen 0.15s infinite; }
 
+.header-controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
 .title-badge {
     font-family: 'Orbitron', sans-serif;
     background: var(--dex-border);
@@ -320,6 +326,8 @@ body {
     color: #1a1a1a; 
     background-image: linear-gradient(rgba(0,0,0,0.025) 50%, transparent 50%);
     background-size: 100% 30px; /* dot-matrix lines */
+    white-space: pre-wrap;
+    word-break: break-word;
 }
 .card-footer {
     padding: 10px 16px; border-top: 2px dashed #CCC; display: flex; justify-content: space-between; align-items: center;
@@ -495,11 +503,145 @@ body {
 
 /* Responsiveness */
 @media (max-width: 900px) {
-    .interface-grid { grid-template-columns: 1fr; }
+    .interface-grid { 
+        grid-template-columns: 1fr; 
+        padding: 15px;
+        gap: 12px;
+    }
     .pokedex-hinge { display: none; }
-    .control-panel { order: 2; display: flex; flex-direction: column; }
-    .screen-bezel { order: 1; padding: 15px; }
+    .control-panel { order: 2; display: flex; flex-direction: column; gap: 15px; }
+    .screen-bezel { order: 1; padding: 15px; border-radius: 12px 12px 12px 30px; }
     .main-screen { height: 50vh; }
     .action-button-large { margin-top: 10px; }
     .modal-device { width: 95%; }
+
+    /* Stack top bezel elements vertically early to prevent horizontal overflow */
+    .top-module {
+        padding: 10px;
+        flex-direction: column;
+        gap: 10px;
+        justify-content: center;
+    }
+    .sensor-array {
+        justify-content: center;
+        width: 100%;
+        margin-bottom: 5px;
+    }
+    .header-controls {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px;
+        width: 100%;
+    }
+    .big-lens-bezel {
+        width: 60px; height: 60px;
+    }
+    .big-lens {
+        width: 44px; height: 44px;
+    }
+    .title-badge {
+        font-size: 16px;
+        padding: 4px 15px;
+        letter-spacing: 2px;
+    }
 }
+
+@media (max-width: 600px) {
+    body {
+        padding: 4px;
+        background-size: 10px 10px;
+    }
+    .pokedex-body {
+        border-left: none;
+        border-right: none;
+        border-top: none;
+        border-radius: 0;
+        min-height: 100vh;
+        box-shadow: none;
+    }
+    .interface-grid {
+        padding: 8px;
+        gap: 8px;
+    }
+    .control-panel {
+        padding: 10px;
+        gap: 12px;
+    }
+    .card-header {
+        padding: 8px;
+        gap: 10px;
+    }
+    .card-title {
+        font-size: 15px;
+    }
+    .badge-row {
+        flex-wrap: wrap;
+        gap: 4px;
+    }
+    .card-footer {
+        padding: 8px;
+        flex-wrap: wrap;
+        gap: 8px;
+        justify-content: center;
+    }
+    .timestamp {
+        font-size: 10px;
+        width: 100%;
+        text-align: center;
+    }
+    .card-actions {
+        width: 100%;
+        justify-content: center;
+    }
+    .screen-bezel {
+        padding: 10px;
+        border-radius: 8px 8px 8px 24px;
+    }
+    .main-screen {
+        height: 55vh;
+        padding: 8px;
+    }
+    .d-pad-group {
+        display: flex;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        gap: 8px;
+        padding: 8px;
+        scrollbar-width: thin;
+        scrollbar-color: #555 #222;
+    }
+    .btn-subject {
+        flex-shrink: 0;
+        padding: 6px 12px;
+        font-size: 11px;
+    }
+    .grid-2col {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+    .modal-device {
+        width: 100%;
+        height: 100%;
+        max-height: 100vh;
+        border-radius: 0;
+        display: flex;
+        flex-direction: column;
+        border: none;
+    }
+    .modal-top {
+        border-radius: 0;
+        padding: 10px;
+    }
+    .modal-screen {
+        margin: 10px;
+        flex: 1;
+        max-height: none;
+        padding: 10px;
+    }
+    .modal-bottom-controls {
+        padding: 10px;
+        margin-top: auto;
+    }
+}
+

@@ -288,7 +288,7 @@ export default function PokedexNotes() {
                     </div>
                 </div>
                 
-                <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+                <div className="header-controls">
                     {/* BGM Toggle Switch */}
                     <button
                         onClick={() => { playSound("click"); setIsMusicOn(prev => !prev); }}
