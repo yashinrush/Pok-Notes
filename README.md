@@ -6,6 +6,8 @@ Convert your homework, assignments, and notes into wild Pokémon encounters, tra
 
 ---
 
+Live https://poke-notes-rouge.vercel.app/
+
 ## 📸 Visual Demonstration
 
 The PokéNotes OS is modeled as a physical pocket console:
