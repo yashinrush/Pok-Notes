@@ -199,58 +199,24 @@ export function playPokemonCry(pokemonId) {
     }
 }
 
-// 8-bit Chiptune Background Sequencer
-const MELODY = [
-    329.63, 392.00, 523.25, 493.88, 392.00, 440.00, 329.63, 293.66,
-    329.63, 392.00, 523.25, 587.33, 493.88, 392.00, 440.00, 523.25
-]; // Palette Town / Route 1 vibes
-
-const BASS = [
-    130.81, 196.00, 164.81, 196.00, 146.83, 196.00, 164.81, 196.00,
-    130.81, 196.00, 164.81, 196.00, 220.00, 196.00, 164.81, 130.81
-];
+// HTML5 Audio element to play Littleroot.mp3 background music
+let bgmAudio = null;
 
 export function startBackgroundMusic() {
     if (isMusicPlaying) return;
     try {
-        const ctx = getAudioContext();
         isMusicPlaying = true;
-        musicGainNode = ctx.createGain();
-        musicGainNode.gain.setValueAtTime(0.005, ctx.currentTime); // keep it soft and subtle
-        musicGainNode.connect(ctx.destination);
+        const ctx = getAudioContext(); // Ensure audio context is running
 
-        const tempo = 180; // BPM
-        const stepTime = 60 / tempo; // Duration of one beat in seconds
-
-        musicInterval = setInterval(() => {
-            const now = ctx.currentTime;
-            
-            // Play Lead Melody Note
-            const melOsc = ctx.createOscillator();
-            const melGain = ctx.createGain();
-            melOsc.type = 'triangle';
-            melOsc.frequency.setValueAtTime(MELODY[currentSeqStep], now);
-            melGain.gain.setValueAtTime(0.012, now);
-            melGain.gain.exponentialRampToValueAtTime(0.0001, now + stepTime * 0.9);
-            melOsc.connect(melGain);
-            melGain.connect(musicGainNode);
-            melOsc.start(now);
-            melOsc.stop(now + stepTime);
-
-            // Play Retro Bassline Note
-            const bassOsc = ctx.createOscillator();
-            const bassGain = ctx.createGain();
-            bassOsc.type = 'sine';
-            bassOsc.frequency.setValueAtTime(BASS[currentSeqStep], now);
-            bassGain.gain.setValueAtTime(0.02, now);
-            bassGain.gain.exponentialRampToValueAtTime(0.0001, now + stepTime * 0.95);
-            bassOsc.connect(bassGain);
-            bassGain.connect(musicGainNode);
-            bassOsc.start(now);
-            bassOsc.stop(now + stepTime);
-
-            currentSeqStep = (currentSeqStep + 1) % MELODY.length;
-        }, stepTime * 1000);
+        if (!bgmAudio) {
+            bgmAudio = new Audio("/Littleroot.mp3");
+            bgmAudio.loop = true;
+            bgmAudio.volume = 0.15; // Set standard volume
+        }
+        bgmAudio.play().catch(e => {
+            console.warn("BGM autoplay prevented:", e);
+            isMusicPlaying = false;
+        });
     } catch (e) {
         console.warn("Could not start background music:", e);
     }
@@ -258,14 +224,8 @@ export function startBackgroundMusic() {
 
 export function stopBackgroundMusic() {
     isMusicPlaying = false;
-    if (musicInterval) {
-        clearInterval(musicInterval);
-        musicInterval = null;
-    }
-    if (musicGainNode) {
-        try {
-            musicGainNode.disconnect();
-        } catch {}
-        musicGainNode = null;
+    if (bgmAudio) {
+        bgmAudio.pause();
     }
 }
+
