@@ -31,6 +31,51 @@ const SKINS = {
     "Shiny Silver": { bg: "#C0C0C0", darkBg: "#707070", lightBg: "#E0E0E0" }
 };
 
+const DEFAULT_STARTER_NOTES = [
+    {
+        id: "starter-bulbasaur",
+        title: "BULBASAUR STUDY LOG",
+        body: "Bulbasaur is a dual Grass/Poison type Pokémon. It has a plant bulb on its back that grows as it absorbs nutrients.",
+        type: "Grass",
+        dueDate: "2026-06-15",
+        pokemonId: 1,
+        tasks: [
+            { id: "b1", text: "Read Grass Ecosystem Overview", completed: false },
+            { id: "b2", text: "Summarize Photosynthesis Mechanics", completed: false }
+        ],
+        createdAt: 1781263800000,
+        updatedAt: 1781263800000
+    },
+    {
+        id: "starter-charmander",
+        title: "CHARMANDER SAFETY LOG",
+        body: "Charmander is a Fire-type Pokémon. The flame on its tail indicates its health and emotions; it burns brighter when it is happy.",
+        type: "Fire",
+        dueDate: "2026-06-16",
+        pokemonId: 4,
+        tasks: [
+            { id: "c1", text: "Review Fire Hazards & Safety Checklist", completed: false },
+            { id: "c2", text: "Complete Thermotech Lab Assignment", completed: false }
+        ],
+        createdAt: 1781263810000,
+        updatedAt: 1781263810000
+    },
+    {
+        id: "starter-squirtle",
+        title: "SQUIRTLE WATER LABS",
+        body: "Squirtle is a Water-type Pokémon. Its shell provides excellent defense, and it spits foam or water at high pressure.",
+        type: "Water",
+        dueDate: "2026-06-17",
+        pokemonId: 7,
+        tasks: [
+            { id: "s1", text: "Audit Water Cycle Filtration Steps", completed: false },
+            { id: "s2", text: "Complete Aquaponics System Design", completed: false }
+        ],
+        createdAt: 1781263820000,
+        updatedAt: 1781263820000
+    }
+];
+
 function useLocalStorage(key, initial) {
     const [val, setVal] = useState(() => {
         try { const s = localStorage.getItem(key); return s ? JSON.parse(s) : initial; }
@@ -41,7 +86,7 @@ function useLocalStorage(key, initial) {
 }
 
 export default function PokedexNotes() {
-    const [notes, setNotes] = useLocalStorage("pokedex-retro-notes-v4", []);
+    const [notes, setNotes] = useLocalStorage("pokedex-retro-notes-v5", DEFAULT_STARTER_NOTES);
     const [search, setSearch] = useState("");
     const [filterType, setFilterType] = useState("All Types");
     const [modal, setModal] = useState(null);
